@@ -850,6 +850,149 @@
       background: #2b1316;
       color: #fecaca;
     }
+
+    /* Header Wi-Fi Status Pill */
+    .wifi-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+      white-space: nowrap;
+    }
+
+    .wifi-pill.visible {
+      display: inline-flex;
+    }
+
+    .wifi-pill svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Fullscreen Wi-Fi Guard Overlay */
+    .wifi-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(8, 11, 17, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .wifi-gate.open {
+      display: flex;
+    }
+
+    .wifi-gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    .wifi-icon-ring {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+
+    .wifi-gate-card.mode-confirm .wifi-icon-ring {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fbbf24;
+    }
+
+    .wifi-icon-ring svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .wifi-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .wifi-gate-card.mode-confirm .wifi-status-chip {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+
+    .wifi-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .wifi-gate-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .wifi-gate-card p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .wifi-steps-box {
+      text-align: left;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .wifi-gate-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .wifi-gate-actions .btn-primary {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
@@ -871,6 +1014,15 @@
         </div>
 
         <div class="header-actions">
+          <span id="wifiBadge" class="wifi-pill" title="Wi-Fi aktivdir">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <line x1="12" y1="20" x2="12.01" y2="20" />
+            </svg>
+            Wi-Fi
+          </span>
           <button id="selectAllBtn" class="btn-ghost" type="button" disabled>
             Hamısını seç
           </button>
@@ -983,6 +1135,34 @@
     </div>
   </div>
 
+  <!-- Wi-Fi Only Guard Overlay (protects mobile MB) -->
+  <div id="wifiGate" class="wifi-gate" role="alertdialog" aria-modal="true" aria-labelledby="wifiGateTitle">
+    <div id="wifiGateCard" class="wifi-gate-card">
+      <div class="wifi-icon-ring" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+          <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+          <line x1="12" y1="20" x2="12.01" y2="20" />
+        </svg>
+      </div>
+      <div class="wifi-status-chip">
+        <span class="wifi-status-dot" aria-hidden="true"></span>
+        <span id="wifiStatusLabel">Mobil internet (MB) aşkarlandı</span>
+      </div>
+      <h2 id="wifiGateTitle">Wi-Fi bağlantısı tələb olunur</h2>
+      <p id="wifiGateText">
+        Hazırda mobil internet (MB) ilə qoşulmusunuz. Şəkillər və videolar yüksək həcmlidir — meqabaytlarınızın bitməməsi üçün zəhmət olmasa Wi-Fi-a qoşulun.
+      </p>
+      <div id="wifiStepsBox" class="wifi-steps-box">
+        Telefonun yuxarı menyusundan <strong>Mobil interneti (MB)</strong> söndürüb <strong>Wi-Fi</strong> qoşun. Wi-Fi aktiv olan kimi qalereya avtomatik açılacaq.
+      </div>
+      <div class="wifi-gate-actions">
+        <button id="wifiPrimaryBtn" class="btn-primary" type="button">Wi-Fi-ı yenidən yoxla</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1008,15 +1188,28 @@
     let currentFilter = 'all';
     const selectedIds = new Set();
     let activeAbortController = null;
+    let abortedDueToCellular = false;
     let isDownloading = false;
     let previewItem = null;
     let fallbackTargetItems = [];
+    let hasLoadedMedia = false;
+    let isLoadingMedia = false;
+    let userConfirmedWifiOnUnknown = false;
 
     // DOM Elements
     const galleryGrid = document.getElementById('galleryGrid');
     const stateContainer = document.getElementById('stateContainer');
     const statsText = document.getElementById('statsText');
+    const wifiBadge = document.getElementById('wifiBadge');
     const selectAllBtn = document.getElementById('selectAllBtn');
+
+    const wifiGate = document.getElementById('wifiGate');
+    const wifiGateCard = document.getElementById('wifiGateCard');
+    const wifiStatusLabel = document.getElementById('wifiStatusLabel');
+    const wifiGateTitle = document.getElementById('wifiGateTitle');
+    const wifiGateText = document.getElementById('wifiGateText');
+    const wifiStepsBox = document.getElementById('wifiStepsBox');
+    const wifiPrimaryBtn = document.getElementById('wifiPrimaryBtn');
     const countAll = document.getElementById('countAll');
     const countPhoto = document.getElementById('countPhoto');
     const countVideo = document.getElementById('countVideo');
@@ -1087,11 +1280,147 @@
       return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
     }
 
-    // IntersectionObserver for smooth lazy loading on Android mobile networks
+    // Wi-Fi vs Mobile Data (MB) Detection & Protection
+    function getConnection() {
+      return navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
+    }
+
+    function isMobileDevice() {
+      return (
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
+        (navigator.userAgentData && navigator.userAgentData.mobile === true)
+      );
+    }
+
+    // Returns: 'wifi' | 'cellular' | 'offline' | 'unknown-mobile' | 'desktop-ok'
+    function detectNetworkState() {
+      if (navigator.onLine === false) return 'offline';
+      const conn = getConnection();
+      const rawType = conn && typeof conn.type === 'string' ? conn.type.toLowerCase() : '';
+
+      if (rawType === 'none') return 'offline';
+      if (rawType === 'cellular') return 'cellular';
+      if (rawType === 'wifi' || rawType === 'ethernet' || rawType === 'wimax') return 'wifi';
+
+      if (isMobileDevice()) {
+        return 'unknown-mobile';
+      }
+      return 'desktop-ok';
+    }
+
+    function isNetworkAllowed() {
+      const state = detectNetworkState();
+      if (state === 'wifi' || state === 'desktop-ok') return true;
+      if (state === 'unknown-mobile' && userConfirmedWifiOnUnknown) return true;
+      return false;
+    }
+
+    function showWifiGate(state, interruptedDownload = false) {
+      wifiGateCard.classList.toggle('mode-confirm', state === 'unknown-mobile');
+      wifiBadge.classList.remove('visible');
+
+      if (state === 'cellular') {
+        wifiStatusLabel.textContent = 'Mobil internet (MB) aşkarlandı';
+        wifiGateTitle.textContent = 'Wi-Fi bağlantısı tələb olunur';
+        wifiGateText.textContent = interruptedDownload
+          ? 'Wi-Fi bağlantısı kəsildi və telefon mobil internetə (MB) keçdi. Meqabayt sərf olunmaması üçün yükləmə avtomatik dayandırıldı.'
+          : 'Hazırda mobil internet (MB) ilə qoşulmusunuz. Şəkillər və videolar yüksək həcmlidir (təxminən 1 GB) — meqabaytlarınızın bitməməsi üçün Wi-Fi-a qoşulun.';
+        wifiStepsBox.innerHTML =
+          'Telefonun yuxarı menyusundan <strong>Mobil interneti (MB)</strong> söndürüb <strong>Wi-Fi</strong> aktiv edin. Wi-Fi qoşulan kimi qalereya avtomatik açılacaq.';
+        wifiPrimaryBtn.textContent = 'Wi-Fi-ı yenidən yoxla';
+        wifiPrimaryBtn.dataset.mode = 'recheck';
+      } else if (state === 'offline') {
+        wifiStatusLabel.textContent = 'İnternet bağlantısı yoxdur';
+        wifiGateTitle.textContent = 'Wi-Fi-a qoşulun';
+        wifiGateText.textContent =
+          'Şəkilləri və videoları görmək və Qalereyaya yükləmək üçün Wi-Fi şəbəkəsinə qoşulun.';
+        wifiStepsBox.innerHTML =
+          'Wi-Fi aktiv edildikdən sonra səhifə avtomatik davam edəcək.';
+        wifiPrimaryBtn.textContent = 'Yenidən yoxla';
+        wifiPrimaryBtn.dataset.mode = 'recheck';
+      } else {
+        // Mobile browser that does not expose navigator.connection.type (e.g. Firefox Android / iOS Safari)
+        const conn = getConnection();
+        wifiStatusLabel.textContent = conn && conn.saveData ? 'Data Saver aktivdir · Wi-Fi yoxlaması' : 'Wi-Fi yoxlaması';
+        wifiGateTitle.textContent = 'Wi-Fi-a qoşulu olduğunuzdan əmin olun';
+        wifiGateText.textContent =
+          'Brauzer bağlantı növünü avtomatik təyin edə bilmədi. Şəkillər və videolar yüksək həcmlidir — mobil internet (MB) sərf etməmək üçün yalnız Wi-Fi-a qoşulusunuzsa davam edin.';
+        wifiStepsBox.innerHTML =
+          'Yuxarı bildiriş panelində <strong>Wi-Fi</strong> işarəsinin aktiv olduğundan və <strong>Mobil internetin (MB)</strong> bağlı olduğundan əmin olun.';
+        wifiPrimaryBtn.textContent = 'Bəli, Wi-Fi-dayam — Qalereyanı aç';
+        wifiPrimaryBtn.dataset.mode = 'confirm';
+      }
+
+      wifiGate.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (!hasLoadedMedia) {
+        statsText.textContent = 'Wi-Fi gözlənilir...';
+      }
+    }
+
+    function hideWifiGate() {
+      wifiGate.classList.remove('open');
+      if (!lightbox.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
+      const state = detectNetworkState();
+      wifiBadge.classList.toggle('visible', state === 'wifi' || userConfirmedWifiOnUnknown);
+    }
+
+    function enforceNetworkPolicy(fromEvent = false) {
+      const state = detectNetworkState();
+
+      if (state === 'cellular' || state === 'offline') {
+        // Reset manual confirmation whenever cellular/offline is explicitly detected
+        userConfirmedWifiOnUnknown = false;
+
+        let stoppedActiveDownload = false;
+        if (isDownloading && activeAbortController) {
+          abortedDueToCellular = state === 'cellular';
+          stoppedActiveDownload = true;
+          activeAbortController.abort();
+        }
+
+        // Pause any playing video in lightbox so it stops consuming MB immediately
+        const playingVideo = lightboxBody.querySelector('video');
+        if (playingVideo) {
+          playingVideo.pause();
+        }
+
+        showWifiGate(state, stoppedActiveDownload);
+        return false;
+      }
+
+      if (state === 'unknown-mobile' && !userConfirmedWifiOnUnknown) {
+        showWifiGate('unknown-mobile', false);
+        return false;
+      }
+
+      const wasBlocked = wifiGate.classList.contains('open');
+      hideWifiGate();
+
+      if (wasBlocked && fromEvent && state === 'wifi') {
+        showToast('Wi-Fi bağlantısı aşkarlandı!', 'success');
+      }
+
+      if (!hasLoadedMedia && !isLoadingMedia) {
+        loadMediaFromFirebase();
+      } else if (wasBlocked && hasLoadedMedia) {
+        // Resume observing any unhydrated square tiles now that Wi-Fi is active
+        galleryGrid.querySelectorAll('.media-tile:not([data-hydrated="1"])').forEach((tile) => {
+          mediaObserver.observe(tile);
+        });
+      }
+
+      return true;
+    }
+
+    // IntersectionObserver for smooth lazy loading on Wi-Fi
     const mediaObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
+          if (!isNetworkAllowed()) continue;
           const tile = entry.target;
           mediaObserver.unobserve(tile);
           hydrateTileMedia(tile);
@@ -1101,6 +1430,7 @@
     );
 
     function hydrateTileMedia(tile) {
+      if (!isNetworkAllowed()) return;
       const id = tile.dataset.id;
       const item = allItems.find((x) => x.id === id);
       if (!item || tile.dataset.hydrated === '1') return;
@@ -1342,6 +1672,7 @@
 
     // Lightbox Preview
     function openLightbox(item) {
+      if (!enforceNetworkPolicy(false)) return;
       previewItem = item;
       lightboxName.textContent = item.name;
       lightboxBody.innerHTML = '';
@@ -1450,7 +1781,11 @@
     async function downloadItemsToGallery(itemsToDownload) {
       if (isDownloading || itemsToDownload.length === 0) return;
 
+      // Double-check Wi-Fi right before downloading
+      if (!enforceNetworkPolicy(false)) return;
+
       isDownloading = true;
+      abortedDueToCellular = false;
       activeAbortController = new AbortController();
       const { signal } = activeAbortController;
 
@@ -1468,7 +1803,7 @@
 
       try {
         for (let i = 0; i < itemsToDownload.length; i++) {
-          if (signal.aborted) break;
+          if (signal.aborted || !enforceNetworkPolicy(false)) break;
 
           const item = itemsToDownload[i];
           const indexLabel = `${i + 1} / ${itemsToDownload.length}`;
@@ -1476,12 +1811,18 @@
 
           try {
             const blob = await fetchFileBlobWithProgress(item, signal, (filePct, loaded, total) => {
+              if (!isNetworkAllowed() && activeAbortController) {
+                abortedDueToCellular = detectNetworkState() === 'cellular';
+                activeAbortController.abort();
+                return;
+              }
               const overallPct = Math.round(((i + filePct / 100) / itemsToDownload.length) * 100);
               progressFill.style.width = `${overallPct}%`;
               const sizeInfo = total > 0 ? ` · ${formatBytes(loaded)} / ${formatBytes(total)}` : '';
               progressPercent.textContent = `${overallPct}%${sizeInfo}`;
             });
 
+            if (signal.aborted || !isNetworkAllowed()) break;
             triggerBlobDownload(blob, item.name);
             successCount++;
 
@@ -1507,6 +1848,11 @@
         progressModal.classList.remove('open');
       }
 
+      if (abortedDueToCellular) {
+        showToast('Wi-Fi kəsildi (MB aşkarlandı) — yükləmə dayandırıldı.', 'error');
+        return;
+      }
+
       if (corsBlocked) {
         fallbackTargetItems = itemsToDownload;
         corsModal.classList.add('open');
@@ -1527,6 +1873,8 @@
 
     // Load JPG & MP4 items from Firebase Storage root
     async function loadMediaFromFirebase() {
+      if (isLoadingMedia || !isNetworkAllowed()) return;
+      isLoadingMedia = true;
       renderSkeletons(18);
       statsText.textContent = 'Firebase-dən yüklənir...';
 
@@ -1551,6 +1899,7 @@
           .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
 
         allItems = parsed;
+        hasLoadedMedia = true;
 
         const photosCount = allItems.filter((i) => i.type === 'photo').length;
         const videosCount = allItems.filter((i) => i.type === 'video').length;
@@ -1568,11 +1917,15 @@
         stateContainer.innerHTML = `
           <div class="state-box">
             <h2>Fayllar yüklənmədi</h2>
-            <p>Firebase Storage ilə əlaqə yaradıla bilmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.</p>
+            <p>Firebase Storage ilə əlaqə yaradıla bilmədi. Wi-Fi bağlantısını yoxlayıb yenidən cəhd edin.</p>
             <button id="retryLoadBtn" class="btn-primary" type="button">Yenidən yoxla</button>
           </div>
         `;
-        document.getElementById('retryLoadBtn').addEventListener('click', loadMediaFromFirebase);
+        document.getElementById('retryLoadBtn').addEventListener('click', () => {
+          if (enforceNetworkPolicy(false)) loadMediaFromFirebase();
+        });
+      } finally {
+        isLoadingMedia = false;
       }
     }
 
@@ -1674,8 +2027,39 @@
       }
     });
 
-    // Boot
-    loadMediaFromFirebase();
+    wifiPrimaryBtn.addEventListener('click', () => {
+      if (wifiPrimaryBtn.dataset.mode === 'confirm') {
+        userConfirmedWifiOnUnknown = true;
+        enforceNetworkPolicy(false);
+        return;
+      }
+
+      const allowed = enforceNetworkPolicy(true);
+      if (!allowed) {
+        const st = detectNetworkState();
+        showToast(
+          st === 'cellular'
+            ? 'Hələ də mobil internet (MB) aktivdir. Wi-Fi-a qoşulun.'
+            : 'Wi-Fi bağlantısı tapılmadı.',
+          'error'
+        );
+      }
+    });
+
+    const netConn = getConnection();
+    if (netConn && typeof netConn.addEventListener === 'function') {
+      netConn.addEventListener('change', () => enforceNetworkPolicy(true));
+    }
+    window.addEventListener('online', () => enforceNetworkPolicy(true));
+    window.addEventListener('offline', () => enforceNetworkPolicy(true));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        enforceNetworkPolicy(true);
+      }
+    });
+
+    // Boot: verify Wi-Fi before fetching any photos or videos
+    enforceNetworkPolicy(false);
   </script>
 </body>
 </html>

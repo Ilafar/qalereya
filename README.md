@@ -8,6 +8,7 @@ Firebase Storage-də saxlanılan JPG şəkilləri və MP4 videoları göstərən
 - Kvadrat formalı foto və video kartları, sol yuxarı küncdə seçim xanası (checkbox)
 - Kartın üzərinə toxunmaqla sürətli seçim / seçimi ləğv etmə
 - Android telefonlarda hər faylın (`.jpg` / `.mp4`) ayrıca fayl kimi birbaşa `Download` qovluğuna — yəni **Qalereya (Gallery / Google Photos)** tətbiqinə yüklənməsi (ZIP olmadan)
+- **Wi-Fi qoruması (MB qorunması):** Mobil internet (cellular/MB) aşkarlandıqda şəkillər və videolar yüklənmir, Wi-Fi qoşulan kimi avtomatik açılır; yükləmə zamanı Wi-Fi kəsilərsə proses dərhal dayandırılır
 - Tam ekran önizləmə və video izləmə imkanı
 - Tam Azərbaycan dilində interfeys
 
