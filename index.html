@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>Qalereya — Şəkillər və Videolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-elevated: #1b2231;
+      --surface-glass: rgba(17, 22, 33, 0.86);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius-tile: 10px;
+      --radius-pill: 999px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100dvh;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Sticky Top Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-icon svg {
+      width: 20px;
+      height: 20px;
+      color: #fff;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ghost.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+
+    /* Filter Pills Row */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: #0b0e14;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .hint-chip {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .hint-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+    }
+
+    /* Main Container & Square Grid */
+    .main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 8px calc(108px + var(--safe-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .main {
+        padding: 16px 14px calc(116px + var(--safe-bottom));
+      }
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    @media (min-width: 560px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .gallery-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    /* Square Media Card */
+    .media-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-tile);
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      isolation: isolate;
+      transition: box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .media-tile:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .media-tile.selected {
+      background: #14223c;
+      box-shadow: inset 0 0 0 2.5px var(--accent);
+    }
+
+    .media-frame {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.18s ease;
+    }
+
+    .media-tile.selected .media-frame {
+      transform: scale(0.87);
+      border-radius: 8px;
+    }
+
+    .media-el {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: var(--surface-elevated);
+      pointer-events: none;
+    }
+
+    .media-el.loaded {
+      opacity: 1;
+    }
+
+    /* Subtle top scrim so top-left checkbox always pops */
+    .tile-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.38) 0%,
+        rgba(0, 0, 0, 0) 34%,
+        rgba(0, 0, 0, 0) 68%,
+        rgba(0, 0, 0, 0.45) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.16s ease;
+    }
+
+    .media-tile.selected .tile-scrim {
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    /* Skeleton loader inside tile before media loads */
+    .tile-skeleton {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        #141925 25%,
+        #1e2638 45%,
+        #141925 65%
+      );
+      background-size: 220% 100%;
+      animation: shimmer 1.3s infinite linear;
+      z-index: 0;
+    }
+
+    .media-tile.media-ready .tile-skeleton {
+      display: none;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    /* Top-Left Checkbox */
+    .tile-checkbox {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      z-index: 4;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      background: rgba(11, 14, 20, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .tile-checkbox {
+        top: 9px;
+        left: 9px;
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    .tile-checkbox svg {
+      width: 15px;
+      height: 15px;
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .media-tile.selected .tile-checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.04);
+    }
+
+    .media-tile.selected .tile-checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Video Badge (Bottom-Left) */
+    .video-badge {
+      position: absolute;
+      left: 7px;
+      bottom: 7px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+    }
+
+    .video-badge svg {
+      width: 11px;
+      height: 11px;
+      fill: currentColor;
+    }
+
+    /* Preview Expand Icon (Bottom-Right) */
+    .preview-btn {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      z-index: 5;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(11, 14, 20, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .preview-btn:hover {
+      background: rgba(11, 14, 20, 0.85);
+    }
+
+    .preview-btn:active {
+      transform: scale(0.92);
+    }
+
+    .preview-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Video Fallback Poster Placeholder */
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: radial-gradient(circle at 30% 20%, #1f2b47, #111623 75%);
+      color: #cbd5e1;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .video-placeholder svg {
+      width: 30px;
+      height: 30px;
+      opacity: 0.85;
+    }
+
+    .media-tile.video-frame-ready .video-placeholder {
+      display: none;
+    }
+
+    /* Floating Bottom Download Bar */
+    .download-bar-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 10px 12px calc(12px + var(--safe-bottom));
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    .download-bar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 580px;
+      background: rgba(20, 26, 38, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .download-bar.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .selection-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .clear-btn {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .clear-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .selection-text {
+      min-width: 0;
+    }
+
+    .selection-count {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .selection-detail {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Progress Overlay Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 8, 13, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-sub {
+      margin: 0 0 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      transition: width 0.15s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .progress-filename {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .android-tip {
+      font-size: 0.76rem;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 10px;
+      padding: 9px 11px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger-ghost {
+      appearance: none;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .code-box {
+      background: #090c12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 10px 0 14px;
+    }
+
+    /* Fullscreen Lightbox Preview */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(4, 6, 10, 0.96);
+      display: none;
+      flex-direction: column;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lightbox-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lightbox-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .lightbox-body img,
+    .lightbox-body video {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .lightbox-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 14px calc(14px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+    }
+
+    /* State Cards (Loading / Error / Empty) */
+    .state-box {
+      max-width: 440px;
+      margin: 64px auto;
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .state-box h2 {
+      margin: 12px 0 6px;
+      font-size: 1rem;
+    }
+
+    .state-box p {
+      margin: 0 0 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 80;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: #10261b;
+      color: #bbf7d0;
+    }
+
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: #2b1316;
+      color: #fecaca;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Qalereya</h1>
+            <p id="statsText">Firebase-dən yüklənir...</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="selectAllBtn" class="btn-ghost" type="button" disabled>
+            Hamısını seç
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-pills" role="tablist" aria-label="Media növü">
+          <button class="pill active" data-filter="all" type="button" role="tab" aria-selected="true">
+            Hamısı <span id="countAll"></span>
+          </button>
+          <button class="pill" data-filter="photo" type="button" role="tab" aria-selected="false">
+            Şəkillər <span id="countPhoto"></span>
+          </button>
+          <button class="pill" data-filter="video" type="button" role="tab" aria-selected="false">
+            Videolar <span id="countVideo"></span>
+          </button>
+        </div>
+
+        <span class="hint-chip">
+          Seçmək üçün şəklin üzərinə toxunun
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+    <div id="stateContainer"></div>
+  </main>
+
+  <!-- Floating Bottom Action Bar -->
+  <div class="download-bar-wrap">
+    <div id="downloadBar" class="download-bar" role="region" aria-label="Seçilənləri yüklə">
+      <div class="selection-summary">
+        <button id="clearSelectionBtn" class="clear-btn" type="button" title="Seçimi ləğv et" aria-label="Seçimi ləğv et">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="selection-text">
+          <div id="selectedCountLabel" class="selection-count">0 seçildi</div>
+          <div id="selectedDetailLabel" class="selection-detail">Qalereyaya birbaşa yüklənəcək</div>
+        </div>
+      </div>
+
+      <div class="bar-actions">
+        <button id="downloadSelectedBtn" class="btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Qalereyaya yüklə</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Progress Modal -->
+  <div id="progressModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
+    <div class="modal-card">
+      <h2 id="progressTitle" class="modal-title">Qalereyaya yüklənir...</h2>
+      <p id="progressSub" class="modal-sub">Fayllar bir-bir telefonunuzun Qalereyasına saxlanılır.</p>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="progressFilename" class="progress-filename">Hazırlanır...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="android-tip">
+        Android brauzeri birdən çox fayl üçün icazə istəyərsə, <strong>«İcazə ver»</strong> seçin. Bütün JPG şəkillər və MP4 videolar birbaşa telefonun <strong>Qalereya / Yükləmələr (Download)</strong> bölməsinə düşəcək.
+      </div>
+      <div class="modal-actions">
+        <button id="cancelDownloadBtn" class="btn-danger-ghost" type="button">Dayandır</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORS / Fallback Notice Modal -->
+  <div id="corsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="corsTitle">
+    <div class="modal-card">
+      <h2 id="corsTitle" class="modal-title">Birbaşa yükləmə üçün Firebase CORS lazımdır</h2>
+      <p class="modal-sub">
+        Firebase Storage bucket-də hələ CORS icazəsi aktiv edilməyib. Bir toxunuşla qalereyaya avtomatik yükləmə üçün Google Cloud Shell-də bu tək əmri işə salın:
+      </p>
+      <div id="corsCommandBox" class="code-box">echo '[{"origin":["*"],"method":["GET","HEAD"],"responseHeader":["Content-Type","Content-Length","Content-Disposition"],"maxAgeSeconds":3600}]' &gt; cors.json &amp;&amp; gsutil cors set cors.json gs://tapasan-398f3.firebasestorage.app</div>
+      <p class="modal-sub" style="margin-bottom: 14px;">
+        İndi müvəqqəti olaraq faylı yeni pəncərədə açıb üzərinə basılı saxlayaraq <strong>«Şəkli yüklə»</strong> seçə bilərsiniz.
+      </p>
+      <div class="modal-actions">
+        <button id="copyCorsBtn" class="btn-ghost" type="button">Əmri kopyala</button>
+        <button id="openFallbackBtn" class="btn-primary" type="button">Faylı aç</button>
+        <button id="closeCorsBtn" class="btn-ghost" type="button">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Preview -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Önizləmə">
+    <div class="lightbox-top">
+      <span id="lightboxName" class="lightbox-name"></span>
+      <button id="closeLightboxBtn" class="btn-ghost" type="button">Bağla</button>
+    </div>
+    <div id="lightboxBody" class="lightbox-body"></div>
+    <div class="lightbox-bottom">
+      <button id="lightboxToggleSelectBtn" class="btn-ghost" type="button">Seç</button>
+      <button id="lightboxDownloadBtn" class="btn-primary" type="button">Qalereyaya yüklə</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import { getStorage, ref, listAll, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js';
+
+    // Configuration from google-services.json (project: tapasan-398f3)
+    const firebaseConfig = {
+      apiKey: 'AIzaSyBc_x7iMw3yEwa3mtPGgrsxzXWgH2qs2Cs',
+      authDomain: 'tapasan-398f3.firebaseapp.com',
+      projectId: 'tapasan-398f3',
+      storageBucket: 'tapasan-398f3.firebasestorage.app',
+      messagingSenderId: '182343852024',
+      appId: '1:182343852024:android:be80e4111ffb3ef876400d'
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const storage = getStorage(app);
+
+    // State
+    let allItems = [];
+    let currentFilter = 'all';
+    const selectedIds = new Set();
+    let activeAbortController = null;
+    let isDownloading = false;
+    let previewItem = null;
+    let fallbackTargetItems = [];
+
+    // DOM Elements
+    const galleryGrid = document.getElementById('galleryGrid');
+    const stateContainer = document.getElementById('stateContainer');
+    const statsText = document.getElementById('statsText');
+    const selectAllBtn = document.getElementById('selectAllBtn');
+    const countAll = document.getElementById('countAll');
+    const countPhoto = document.getElementById('countPhoto');
+    const countVideo = document.getElementById('countVideo');
+    const downloadBar = document.getElementById('downloadBar');
+    const clearSelectionBtn = document.getElementById('clearSelectionBtn');
+    const selectedCountLabel = document.getElementById('selectedCountLabel');
+    const selectedDetailLabel = document.getElementById('selectedDetailLabel');
+    const downloadSelectedBtn = document.getElementById('downloadSelectedBtn');
+
+    const progressModal = document.getElementById('progressModal');
+    const progressTitle = document.getElementById('progressTitle');
+    const progressSub = document.getElementById('progressSub');
+    const progressFill = document.getElementById('progressFill');
+    const progressFilename = document.getElementById('progressFilename');
+    const progressPercent = document.getElementById('progressPercent');
+    const cancelDownloadBtn = document.getElementById('cancelDownloadBtn');
+
+    const corsModal = document.getElementById('corsModal');
+    const corsCommandBox = document.getElementById('corsCommandBox');
+    const copyCorsBtn = document.getElementById('copyCorsBtn');
+    const openFallbackBtn = document.getElementById('openFallbackBtn');
+    const closeCorsBtn = document.getElementById('closeCorsBtn');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxName = document.getElementById('lightboxName');
+    const lightboxBody = document.getElementById('lightboxBody');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const lightboxToggleSelectBtn = document.getElementById('lightboxToggleSelectBtn');
+    const lightboxDownloadBtn = document.getElementById('lightboxDownloadBtn');
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(message, type = '') {
+      clearTimeout(toastTimer);
+      toastEl.textContent = message;
+      toastEl.className = `toast show ${type}`.trim();
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 3600);
+    }
+
+    function buildDirectMediaUrl(fullPath) {
+      return `https://firebasestorage.googleapis.com/v0/b/${firebaseConfig.storageBucket}/o/${encodeURIComponent(fullPath)}?alt=media`;
+    }
+
+    async function resolveWorkingUrl(item) {
+      if (item.verifiedUrl) return item.verifiedUrl;
+      try {
+        const sdkUrl = await getDownloadURL(item.storageRef);
+        item.verifiedUrl = sdkUrl;
+        return sdkUrl;
+      } catch {
+        return item.url;
+      }
+    }
+
+    function formatDuration(seconds) {
+      if (!Number.isFinite(seconds) || seconds <= 0) return 'MP4';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '';
+      if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    // IntersectionObserver for smooth lazy loading on Android mobile networks
+    const mediaObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const tile = entry.target;
+          mediaObserver.unobserve(tile);
+          hydrateTileMedia(tile);
+        }
+      },
+      { rootMargin: '420px 0px' }
+    );
+
+    function hydrateTileMedia(tile) {
+      const id = tile.dataset.id;
+      const item = allItems.find((x) => x.id === id);
+      if (!item || tile.dataset.hydrated === '1') return;
+      tile.dataset.hydrated = '1';
+
+      const mediaEl = tile.querySelector('.media-el');
+      if (!mediaEl) return;
+
+      if (item.type === 'photo') {
+        mediaEl.addEventListener('load', () => {
+          mediaEl.classList.add('loaded');
+          tile.classList.add('media-ready');
+        }, { once: true });
+
+        mediaEl.addEventListener('error', async () => {
+          if (mediaEl.dataset.retried) {
+            tile.classList.add('media-ready');
+            return;
+          }
+          mediaEl.dataset.retried = '1';
+          const fallbackUrl = await resolveWorkingUrl(item);
+          if (fallbackUrl && fallbackUrl !== mediaEl.src) {
+            mediaEl.src = fallbackUrl;
+          }
+        });
+
+        mediaEl.src = item.url;
+      } else {
+        // Video tile: load metadata + seek to 0.5s frame without downloading whole video
+        const badgeText = tile.querySelector('.video-duration');
+        mediaEl.addEventListener('loadedmetadata', () => {
+          if (badgeText) {
+            badgeText.textContent = formatDuration(mediaEl.duration);
+          }
+        }, { once: true });
+
+        mediaEl.addEventListener('loadeddata', () => {
+          mediaEl.classList.add('loaded');
+          tile.classList.add('media-ready', 'video-frame-ready');
+        }, { once: true });
+
+        mediaEl.addEventListener('error', async () => {
+          if (mediaEl.dataset.retried) {
+            tile.classList.add('media-ready');
+            return;
+          }
+          mediaEl.dataset.retried = '1';
+          const fallbackUrl = await resolveWorkingUrl(item);
+          if (fallbackUrl) {
+            mediaEl.src = `${fallbackUrl}#t=0.5`;
+          }
+        });
+
+        mediaEl.src = `${item.url}#t=0.5`;
+      }
+    }
+
+    function renderSkeletons(count = 18) {
+      galleryGrid.innerHTML = '';
+      stateContainer.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const sk = document.createElement('div');
+        sk.className = 'media-tile';
+        sk.setAttribute('aria-hidden', 'true');
+        sk.innerHTML = '<div class="tile-skeleton"></div>';
+        frag.appendChild(sk);
+      }
+      galleryGrid.appendChild(frag);
+    }
+
+    function getFilteredItems() {
+      if (currentFilter === 'photo') return allItems.filter((i) => i.type === 'photo');
+      if (currentFilter === 'video') return allItems.filter((i) => i.type === 'video');
+      return allItems;
+    }
+
+    function renderGallery() {
+      const items = getFilteredItems();
+      galleryGrid.innerHTML = '';
+      stateContainer.innerHTML = '';
+
+      if (items.length === 0) {
+        stateContainer.innerHTML = `
+          <div class="state-box">
+            <h2>Media tapılmadı</h2>
+            <p>Bu kateqoriyada göstəriləcək şəkil və ya video yoxdur.</p>
+          </div>
+        `;
+        updateSelectionUI();
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+
+      for (const item of items) {
+        const isSelected = selectedIds.has(item.id);
+        const tile = document.createElement('div');
+        tile.className = `media-tile${isSelected ? ' selected' : ''}`;
+        tile.dataset.id = item.id;
+        tile.setAttribute('role', 'checkbox');
+        tile.setAttribute('aria-checked', String(isSelected));
+        tile.setAttribute('tabindex', '0');
+        tile.setAttribute('aria-label', `${item.name} — ${item.type === 'video' ? 'Video' : 'Şəkil'}`);
+
+        const mediaMarkup =
+          item.type === 'photo'
+            ? `<img class="media-el" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" />`
+            : `
+              <div class="video-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v14l11-7-11-7z"/>
+                </svg>
+              </div>
+              <video class="media-el" muted playsinline preload="metadata"></video>
+            `;
+
+        const videoBadgeMarkup =
+          item.type === 'video'
+            ? `
+              <div class="video-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span class="video-duration">MP4</span>
+              </div>
+            `
+            : '';
+
+        tile.innerHTML = `
+          <div class="tile-skeleton"></div>
+          <div class="media-frame">
+            ${mediaMarkup}
+            <div class="tile-scrim"></div>
+          </div>
+          <div class="tile-checkbox" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          ${videoBadgeMarkup}
+          <button class="preview-btn" type="button" title="Böyük bax" aria-label="Böyük bax">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        `;
+
+        // Clicking anywhere on the photo/video tile selects or unselects it
+        tile.addEventListener('click', (e) => {
+          if (e.target.closest('.preview-btn')) return;
+          toggleSelect(item.id, tile);
+        });
+
+        tile.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            toggleSelect(item.id, tile);
+          }
+        });
+
+        // Dedicated preview button for fullscreen view / video playback
+        tile.querySelector('.preview-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLightbox(item);
+        });
+
+        frag.appendChild(tile);
+        mediaObserver.observe(tile);
+      }
+
+      galleryGrid.appendChild(frag);
+      updateSelectionUI();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function toggleSelect(id, tileEl = null) {
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+      } else {
+        selectedIds.add(id);
+      }
+
+      const tile = tileEl || galleryGrid.querySelector(`.media-tile[data-id="${CSS.escape(id)}"]`);
+      if (tile) {
+        const selected = selectedIds.has(id);
+        tile.classList.toggle('selected', selected);
+        tile.setAttribute('aria-checked', String(selected));
+      }
+
+      if (previewItem && previewItem.id === id) {
+        updateLightboxSelectButton();
+      }
+
+      updateSelectionUI();
+    }
+
+    function updateSelectionUI() {
+      const totalSelected = selectedIds.size;
+      const visibleItems = getFilteredItems();
+      const allVisibleSelected =
+        visibleItems.length > 0 && visibleItems.every((item) => selectedIds.has(item.id));
+
+      selectAllBtn.disabled = visibleItems.length === 0;
+      selectAllBtn.textContent = allVisibleSelected ? 'Seçimi ləğv et' : 'Hamısını seç';
+      selectAllBtn.classList.toggle('active', allVisibleSelected);
+
+      if (totalSelected === 0) {
+        downloadBar.classList.remove('visible');
+        return;
+      }
+
+      let photoCount = 0;
+      let videoCount = 0;
+      for (const item of allItems) {
+        if (!selectedIds.has(item.id)) continue;
+        if (item.type === 'video') videoCount++;
+        else photoCount++;
+      }
+
+      const parts = [];
+      if (photoCount > 0) parts.push(`${photoCount} şəkil`);
+      if (videoCount > 0) parts.push(`${videoCount} video`);
+
+      selectedCountLabel.textContent = `${totalSelected} fayl seçildi`;
+      selectedDetailLabel.textContent = `${parts.join(', ')} · Qalereyaya yüklənəcək`;
+      downloadBar.classList.add('visible');
+    }
+
+    // Lightbox Preview
+    function openLightbox(item) {
+      previewItem = item;
+      lightboxName.textContent = item.name;
+      lightboxBody.innerHTML = '';
+
+      if (item.type === 'photo') {
+        const img = document.createElement('img');
+        img.src = item.verifiedUrl || item.url;
+        img.alt = item.name;
+        lightboxBody.appendChild(img);
+      } else {
+        const video = document.createElement('video');
+        video.src = item.verifiedUrl || item.url;
+        video.controls = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        lightboxBody.appendChild(video);
+      }
+
+      updateLightboxSelectButton();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxBody.innerHTML = '';
+      previewItem = null;
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxSelectButton() {
+      if (!previewItem) return;
+      const isSelected = selectedIds.has(previewItem.id);
+      lightboxToggleSelectBtn.textContent = isSelected ? 'Seçildi ✓' : 'Seç';
+      lightboxToggleSelectBtn.classList.toggle('active', isSelected);
+    }
+
+    // Android-Optimized Direct-to-Gallery Download Engine
+    // Downloads individual .jpg (image/jpeg) and .mp4 (video/mp4) files via same-origin Blob URLs
+    // so Android Chrome saves each file directly to /Download/, where Android MediaStore indexes it straight into Gallery.
+    function triggerBlobDownload(blob, filename) {
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      // Delay revoking URL so Android Chrome Download Manager finishes reading the Blob
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    }
+
+    async function fetchFileBlobWithProgress(item, signal, onProgress) {
+      const url = item.verifiedUrl || item.url;
+      const response = await fetch(url, { mode: 'cors', cache: 'no-store', signal });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const contentLength = Number(response.headers.get('content-length')) || 0;
+      const mimeType =
+        response.headers.get('content-type') ||
+        (item.type === 'video' ? 'video/mp4' : 'image/jpeg');
+
+      if (!response.body || !response.body.getReader) {
+        const blob = await response.blob();
+        onProgress(100, blob.size, blob.size);
+        return new Blob([blob], { type: mimeType });
+      }
+
+      const reader = response.body.getReader();
+      const chunks = [];
+      let received = 0;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        received += value.byteLength;
+        if (contentLength > 0) {
+          onProgress(Math.min(100, Math.round((received / contentLength) * 100)), received, contentLength);
+        } else {
+          onProgress(50, received, 0);
+        }
+      }
+
+      onProgress(100, received, contentLength || received);
+      return new Blob(chunks, { type: mimeType });
+    }
+
+    function wait(ms, signal) {
+      return new Promise((resolve, reject) => {
+        const t = setTimeout(resolve, ms);
+        if (signal) {
+          signal.addEventListener('abort', () => {
+            clearTimeout(t);
+            reject(new DOMException('Aborted', 'AbortError'));
+          }, { once: true });
+        }
+      });
+    }
+
+    async function downloadItemsToGallery(itemsToDownload) {
+      if (isDownloading || itemsToDownload.length === 0) return;
+
+      isDownloading = true;
+      activeAbortController = new AbortController();
+      const { signal } = activeAbortController;
+
+      progressModal.classList.add('open');
+      progressFill.style.width = '0%';
+      progressPercent.textContent = '0%';
+      progressTitle.textContent =
+        itemsToDownload.length === 1
+          ? 'Qalereyaya yüklənir...'
+          : `${itemsToDownload.length} fayl Qalereyaya yüklənir...`;
+      progressSub.textContent = 'Şəkillər və videolar bir-bir telefonunuza saxlanılır.';
+
+      let successCount = 0;
+      let corsBlocked = false;
+
+      try {
+        for (let i = 0; i < itemsToDownload.length; i++) {
+          if (signal.aborted) break;
+
+          const item = itemsToDownload[i];
+          const indexLabel = `${i + 1} / ${itemsToDownload.length}`;
+          progressFilename.textContent = `(${indexLabel}) ${item.name}`;
+
+          try {
+            const blob = await fetchFileBlobWithProgress(item, signal, (filePct, loaded, total) => {
+              const overallPct = Math.round(((i + filePct / 100) / itemsToDownload.length) * 100);
+              progressFill.style.width = `${overallPct}%`;
+              const sizeInfo = total > 0 ? ` · ${formatBytes(loaded)} / ${formatBytes(total)}` : '';
+              progressPercent.textContent = `${overallPct}%${sizeInfo}`;
+            });
+
+            triggerBlobDownload(blob, item.name);
+            successCount++;
+
+            // Pause briefly between downloads so Android Chrome reliably saves every file to Gallery
+            if (i < itemsToDownload.length - 1) {
+              await wait(650, signal);
+            }
+          } catch (err) {
+            if (err.name === 'AbortError') {
+              break;
+            }
+            // TypeError from fetch(..., { mode: 'cors' }) indicates Firebase Storage CORS is not configured yet
+            if (err instanceof TypeError) {
+              corsBlocked = true;
+              break;
+            }
+            console.error(`Yükləmə xətası (${item.name}):`, err);
+          }
+        }
+      } finally {
+        isDownloading = false;
+        activeAbortController = null;
+        progressModal.classList.remove('open');
+      }
+
+      if (corsBlocked) {
+        fallbackTargetItems = itemsToDownload;
+        corsModal.classList.add('open');
+        return;
+      }
+
+      if (successCount > 0) {
+        showToast(
+          successCount === 1
+            ? '1 fayl Qalereyaya yükləndi!'
+            : `${successCount} fayl Qalereyaya yükləndi!`,
+          'success'
+        );
+      } else {
+        showToast('Yükləmə dayandırıldı.', 'error');
+      }
+    }
+
+    // Load JPG & MP4 items from Firebase Storage root
+    async function loadMediaFromFirebase() {
+      renderSkeletons(18);
+      statsText.textContent = 'Firebase-dən yüklənir...';
+
+      try {
+        const rootRef = ref(storage, '');
+        const result = await listAll(rootRef);
+
+        const mediaRegex = /\.(jpe?g|mp4)$/i;
+        const parsed = result.items
+          .filter((itemRef) => mediaRegex.test(itemRef.name))
+          .map((itemRef) => {
+            const isVideo = /\.mp4$/i.test(itemRef.name);
+            return {
+              id: itemRef.fullPath,
+              name: itemRef.name,
+              type: isVideo ? 'video' : 'photo',
+              storageRef: itemRef,
+              url: buildDirectMediaUrl(itemRef.fullPath),
+              verifiedUrl: null
+            };
+          })
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+
+        allItems = parsed;
+
+        const photosCount = allItems.filter((i) => i.type === 'photo').length;
+        const videosCount = allItems.filter((i) => i.type === 'video').length;
+
+        countAll.textContent = `(${allItems.length})`;
+        countPhoto.textContent = `(${photosCount})`;
+        countVideo.textContent = `(${videosCount})`;
+        statsText.textContent = `${photosCount} şəkil · ${videosCount} video`;
+
+        renderGallery();
+      } catch (err) {
+        console.error('Firebase Storage oxuma xətası:', err);
+        galleryGrid.innerHTML = '';
+        statsText.textContent = 'Bağlantı xətası';
+        stateContainer.innerHTML = `
+          <div class="state-box">
+            <h2>Fayllar yüklənmədi</h2>
+            <p>Firebase Storage ilə əlaqə yaradıla bilmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.</p>
+            <button id="retryLoadBtn" class="btn-primary" type="button">Yenidən yoxla</button>
+          </div>
+        `;
+        document.getElementById('retryLoadBtn').addEventListener('click', loadMediaFromFirebase);
+      }
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.pill[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill[data-filter]').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        currentFilter = btn.dataset.filter;
+        renderGallery();
+      });
+    });
+
+    selectAllBtn.addEventListener('click', () => {
+      const visibleItems = getFilteredItems();
+      const allVisibleSelected =
+        visibleItems.length > 0 && visibleItems.every((item) => selectedIds.has(item.id));
+
+      if (allVisibleSelected) {
+        visibleItems.forEach((item) => selectedIds.delete(item.id));
+      } else {
+        visibleItems.forEach((item) => selectedIds.add(item.id));
+      }
+
+      galleryGrid.querySelectorAll('.media-tile').forEach((tile) => {
+        const selected = selectedIds.has(tile.dataset.id);
+        tile.classList.toggle('selected', selected);
+        tile.setAttribute('aria-checked', String(selected));
+      });
+
+      updateSelectionUI();
+    });
+
+    clearSelectionBtn.addEventListener('click', () => {
+      selectedIds.clear();
+      galleryGrid.querySelectorAll('.media-tile.selected').forEach((tile) => {
+        tile.classList.remove('selected');
+        tile.setAttribute('aria-checked', 'false');
+      });
+      updateSelectionUI();
+    });
+
+    downloadSelectedBtn.addEventListener('click', () => {
+      const items = allItems.filter((item) => selectedIds.has(item.id));
+      downloadItemsToGallery(items);
+    });
+
+    cancelDownloadBtn.addEventListener('click', () => {
+      if (activeAbortController) {
+        activeAbortController.abort();
+      }
+    });
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxBody) {
+        closeLightbox();
+      }
+    });
+
+    lightboxToggleSelectBtn.addEventListener('click', () => {
+      if (!previewItem) return;
+      toggleSelect(previewItem.id);
+    });
+
+    lightboxDownloadBtn.addEventListener('click', () => {
+      if (!previewItem) return;
+      downloadItemsToGallery([previewItem]);
+    });
+
+    copyCorsBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(corsCommandBox.textContent.trim());
+        showToast('Əmr kopyalandı!', 'success');
+      } catch {
+        showToast('Kopyalama alınmadı, əl ilə seçin.', 'error');
+      }
+    });
+
+    openFallbackBtn.addEventListener('click', () => {
+      corsModal.classList.remove('open');
+      if (fallbackTargetItems.length > 0) {
+        window.open(fallbackTargetItems[0].verifiedUrl || fallbackTargetItems[0].url, '_blank', 'noopener');
+      }
+    });
+
+    closeCorsBtn.addEventListener('click', () => {
+      corsModal.classList.remove('open');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (lightbox.classList.contains('open')) closeLightbox();
+        if (corsModal.classList.contains('open')) corsModal.classList.remove('open');
+      }
+    });
+
+    // Boot
+    loadMediaFromFirebase();
+  </script>
+</body>
+</html>
